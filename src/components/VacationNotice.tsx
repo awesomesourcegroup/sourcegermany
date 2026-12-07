@@ -52,61 +52,63 @@ export function SleepingGermany({ className = "" }: { className?: string }) {
   );
 }
 
-// A sleeping Bavarian pretzel (Brezel). Colours are bread tones, not brand tokens.
-export function SleepingPretzel({ className = "" }: { className?: string }) {
+// A string of fairy lights: twisted wire, ridged sockets, glass bulbs with a
+// soft glow. Festive colours are fixed, not brand tokens.
+const BULBS = [
+  { light: "#FF9A8A", mid: "#E5583F", dark: "#9E1F12" },
+  { light: "#9BE3B5", mid: "#2E8B57", dark: "#16502F" },
+  { light: "#A9D2FF", mid: "#3B82C4", dark: "#1C4A85" },
+  { light: "#FFFFFF", mid: "#FFF3C4", dark: "#D9B85C" },
+  { light: "#F7B0E0", mid: "#D6409F", dark: "#86205F" },
+];
+
+function LightSegment({ i }: { i: number }) {
+  const c = BULBS[i % BULBS.length];
+  const g = `fl-g-${i}`;
+  const f = `fl-f-${i}`;
+  const tilt = (i % 3) * 7 - 7;
   return (
-    <svg viewBox="-4 -26 136 128" className={className} role="img" aria-label="A sleeping pretzel">
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {/* dark crust outline, then golden dough on top */}
+    <svg viewBox="0 0 56 44" className="w-14 h-11 shrink-0 overflow-visible">
+      <defs>
+        <radialGradient id={g} cx="0.38" cy="0.35" r="0.75">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.25" stopColor={c.light} />
+          <stop offset="0.7" stopColor={c.mid} />
+          <stop offset="1" stopColor={c.dark} />
+        </radialGradient>
+        <filter id={f} x="-1" y="-1" width="3" height="3">
+          <feGaussianBlur stdDeviation="4" />
+        </filter>
+      </defs>
+      {/* twisted wire */}
+      <path d="M0 3 Q28 19 56 3" fill="none" stroke="#1B2A22" strokeWidth="2" />
+      <path d="M0 3 Q28 19 56 3" fill="none" stroke="#3E5A4A" strokeWidth="0.9" strokeDasharray="2.5 2.5" />
+      <g transform={`rotate(${tilt} 28 11)`}>
+        {/* glow */}
+        <circle className="bulb-glow" style={{ animationDelay: `${(i * 0.37) % 2}s` }} cx="28" cy="27" r="9" fill={c.mid} filter={`url(#${f})`} />
+        {/* socket */}
+        <rect x="23.5" y="9" width="9" height="8" rx="1.8" fill="#1F3A2C" stroke="#17191C" strokeWidth="1" />
+        <path d="M24 12h8M24 14.5h8" stroke="#4F7A63" strokeWidth="0.8" />
+        {/* glass bulb */}
         <path
-          d="M24 70 C34 92 70 92 80 70 M24 70 C2 46 14 10 38 14 C58 18 58 44 52 50 C46 56 38 66 34 80 M80 70 C102 46 90 10 66 14 C46 18 46 44 52 50 C58 56 66 66 70 80"
-          stroke="currentColor" strokeWidth="17"
+          className="bulb-glass"
+          style={{ animationDelay: `${(i * 0.37) % 2}s` }}
+          d="M28 16.5 C34 16.5 36.5 23 34.6 29 C33 34 30.3 37.5 28 38.5 C25.7 37.5 23 34 21.4 29 C19.5 23 22 16.5 28 16.5 Z"
+          fill={`url(#${g})`} stroke="#17191C" strokeWidth="1"
         />
-        <path
-          d="M24 70 C34 92 70 92 80 70 M24 70 C2 46 14 10 38 14 C58 18 58 44 52 50 C46 56 38 66 34 80 M80 70 C102 46 90 10 66 14 C46 18 46 44 52 50 C58 56 66 66 70 80"
-          stroke="#B8682A" strokeWidth="12"
-        />
-      </g>
-      {/* coarse salt */}
-      <g fill="#FFFFFF">
-        <rect x="20" y="30" width="3.5" height="3.5" rx="1" />
-        <rect x="31" y="20" width="3.5" height="3.5" rx="1" />
-        <rect x="72" y="22" width="3.5" height="3.5" rx="1" />
-        <rect x="84" y="36" width="3.5" height="3.5" rx="1" />
-        <rect x="46" y="81" width="3.5" height="3.5" rx="1" />
-        <rect x="60" y="80" width="3.5" height="3.5" rx="1" />
-      </g>
-      {/* sleepy face on the left loop */}
-      <path d="M17 44 q4 4 8 0 M29 44 q4 4 8 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      <ellipse cx="27" cy="53" rx="2.6" ry="2" fill="currentColor" />
-      {/* Zzz */}
-      <g fill="currentColor" fontFamily="var(--font-bricolage), sans-serif" fontWeight="800">
-        <text x="94" y="6" fontSize="20">Z</text>
-        <text x="108" y="-8" fontSize="15">z</text>
-        <text x="119" y="-19" fontSize="11">z</text>
+        {/* highlight and filament */}
+        <ellipse cx="25.4" cy="23" rx="1.6" ry="3.4" fill="#FFFFFF" opacity="0.75" transform="rotate(18 25.4 23)" />
+        <path d="M27 20 l1 3 l1 -3" fill="none" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.6" />
       </g>
     </svg>
   );
 }
 
-// One scallop of a string of fairy lights. Colours rotate via the bulb index.
-const BULB_COLOURS = ["#E5583F", "#1F4D3A", "#FFFFFF", "#E5583F", "#FFFFFF", "#1F4D3A"];
-
 function FairyLights() {
   return (
     <div className="absolute inset-x-0 top-0 flex justify-center overflow-hidden pointer-events-none" aria-hidden>
-      {Array.from({ length: 30 }, (_, i) => (
-        <svg key={i} viewBox="0 0 48 30" className="w-12 h-[30px] shrink-0">
-          <path d="M0 2 Q24 16 48 2" fill="none" stroke="#17191C" strokeWidth="1.5" />
-          <rect x="21" y="7" width="6" height="5" rx="1" fill="#17191C" />
-          <ellipse
-            className="twinkle"
-            style={{ animationDelay: `${(i % 4) * 0.45}s` }}
-            cx="24" cy="18" rx="5" ry="7"
-            fill={BULB_COLOURS[i % BULB_COLOURS.length]}
-            stroke="#17191C" strokeWidth="1.2"
-          />
-        </svg>
+      {Array.from({ length: 26 }, (_, i) => (
+        <LightSegment key={i} i={i} />
       ))}
     </div>
   );
@@ -142,24 +144,149 @@ function Snowfall() {
   );
 }
 
-// A small Christmas tree. Colours are fixed festive tones plus brand green.
+// A detailed Christmas tree: scalloped tiers with shading, tinsel, glass
+// baubles, twinkling lights, a glowing star and presents. Festive colours.
+function tierPath(top: number, bottom: number, half: number, scallops: number) {
+  const step = (half * 2) / scallops;
+  let d = `M60 ${top} L${60 + half} ${bottom}`;
+  for (let k = 1; k <= scallops; k++) {
+    const x = 60 + half - step * k;
+    d += ` Q${x + step / 2} ${bottom + 5} ${x} ${bottom}`;
+  }
+  return d + " Z";
+}
+
+function starPath(cx: number, cy: number, R: number, r: number) {
+  const pts: string[] = [];
+  for (let k = 0; k < 10; k++) {
+    const rad = k % 2 === 0 ? R : r;
+    const a = (Math.PI / 5) * k - Math.PI / 2;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(2)} ${(cy + rad * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts.join(" L")} Z`;
+}
+
+const TIERS = [
+  tierPath(66, 122, 52, 8),
+  tierPath(48, 100, 42, 7),
+  tierPath(32, 76, 32, 6),
+  tierPath(18, 52, 22, 5),
+];
+
+const BAUBLES: [number, number, string][] = [
+  [52, 46, "red"], [68, 40, "gold"],
+  [44, 68, "blue"], [62, 62, "red"], [76, 71, "silver"],
+  [36, 93, "gold"], [57, 89, "blue"], [82, 95, "red"],
+  [26, 116, "silver"], [48, 113, "red"], [71, 118, "gold"], [94, 114, "blue"],
+];
+
+const BAUBLE_COLOURS: Record<string, [string, string, string]> = {
+  red: ["#FFB3A6", "#E5583F", "#8F1D10"],
+  gold: ["#FFF4B8", "#F2B632", "#9A6A06"],
+  blue: ["#BFE0FF", "#3B82C4", "#173E73"],
+  silver: ["#FFFFFF", "#D5DBE0", "#7D8890"],
+};
+
+const TREE_LIGHTS: [number, number, string][] = [
+  [60, 30, "#FFF3C4"], [47, 56, "#FF9A8A"], [72, 52, "#FFF3C4"], [53, 74, "#A9D2FF"],
+  [84, 82, "#FFF3C4"], [30, 104, "#FF9A8A"], [68, 104, "#FFF3C4"], [90, 104, "#9BE3B5"],
+  [38, 122, "#FFF3C4"], [60, 124, "#F7B0E0"], [84, 122, "#FFF3C4"], [44, 84, "#FFF3C4"],
+];
+
 function ChristmasTree({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 80 100" className={className} role="img" aria-label="A Christmas tree">
-      <g stroke="#17191C" strokeWidth="2.5" strokeLinejoin="round">
-        <rect x="33" y="80" width="14" height="14" rx="2" fill="#8A4B22" />
-        <path d="M40 34 L72 82 H8 Z" fill="#1F4D3A" />
-        <path d="M40 22 L64 60 H16 Z" fill="#2E6B50" />
-        <path d="M40 10 L58 40 H22 Z" fill="#1F4D3A" />
-        <path d="M40 1 l3.2 6.6 7.2 1-5.2 5 1.3 7.2L40 17.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1Z" fill="#FFFFFF" />
+    <svg viewBox="0 -4 120 156" className={className} role="img" aria-label="A decorated Christmas tree">
+      <defs>
+        <linearGradient id="xt-green" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#3C9468" />
+          <stop offset="0.55" stopColor="#24684A" />
+          <stop offset="1" stopColor="#163F2D" />
+        </linearGradient>
+        <radialGradient id="xt-halo" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.95" />
+          <stop offset="0.45" stopColor="#FFF3C4" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#FFF3C4" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="xt-star" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFF6C9" />
+          <stop offset="0.5" stopColor="#FFD23F" />
+          <stop offset="1" stopColor="#D99A0B" />
+        </linearGradient>
+        <linearGradient id="xt-wood" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#A0612E" />
+          <stop offset="1" stopColor="#6B3B17" />
+        </linearGradient>
+        {Object.entries(BAUBLE_COLOURS).map(([name, [l, m, d]]) => (
+          <radialGradient key={name} id={`xt-b-${name}`} cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stopColor="#FFFFFF" />
+            <stop offset="0.2" stopColor={l} />
+            <stop offset="0.65" stopColor={m} />
+            <stop offset="1" stopColor={d} />
+          </radialGradient>
+        ))}
+        <clipPath id="xt-clip">
+          {TIERS.map((d, k) => <path key={k} d={d} />)}
+        </clipPath>
+        <filter id="xt-blur" x="-1" y="-1" width="3" height="3">
+          <feGaussianBlur stdDeviation="2" />
+        </filter>
+      </defs>
+
+      {/* trunk */}
+      <rect x="52" y="118" width="16" height="16" rx="2" fill="url(#xt-wood)" stroke="#17191C" strokeWidth="2" />
+
+      {/* tiers, bottom first */}
+      <g stroke="#17191C" strokeWidth="2" strokeLinejoin="round">
+        {TIERS.map((d, k) => <path key={k} d={d} fill="url(#xt-green)" />)}
       </g>
-      <g stroke="#17191C" strokeWidth="1.5">
-        <circle className="twinkle" cx="34" cy="34" r="3.5" fill="#E5583F" />
-        <circle className="twinkle" style={{ animationDelay: "0.6s" }} cx="48" cy="50" r="3.5" fill="#FFFFFF" />
-        <circle className="twinkle" style={{ animationDelay: "1.2s" }} cx="28" cy="58" r="3.5" fill="#E5583F" />
-        <circle className="twinkle" style={{ animationDelay: "0.3s" }} cx="54" cy="72" r="3.5" fill="#E5583F" />
-        <circle className="twinkle" style={{ animationDelay: "0.9s" }} cx="22" cy="74" r="3.5" fill="#FFFFFF" />
-        <circle className="twinkle" style={{ animationDelay: "1.5s" }} cx="40" cy="66" r="3.5" fill="#FFFFFF" />
+
+      {/* needle texture and tinsel, kept inside the tree */}
+      <g clipPath="url(#xt-clip)" fill="none" strokeLinecap="round">
+        <g stroke="#0F3324" strokeWidth="1" opacity="0.45">
+          <path d="M60 24 l-6 8 M60 24 l6 8 M60 40 l-9 10 M60 40 l9 10 M60 58 l-12 12 M60 58 l12 12 M60 78 l-14 14 M60 78 l14 14 M60 96 l-16 14 M60 96 l16 14" />
+        </g>
+        <path d="M40 50 Q58 58 80 46" stroke="#FFF3C4" strokeWidth="2.2" strokeDasharray="1 3.2" />
+        <path d="M30 74 Q56 86 92 70" stroke="#FFF3C4" strokeWidth="2.2" strokeDasharray="1 3.2" />
+        <path d="M20 98 Q58 112 102 94" stroke="#FFF3C4" strokeWidth="2.2" strokeDasharray="1 3.2" />
+        <path d="M12 120 Q60 132 110 116" stroke="#FFF3C4" strokeWidth="2.2" strokeDasharray="1 3.2" />
+        <path d="M40 50 Q58 58 80 46 M30 74 Q56 86 92 70 M20 98 Q58 112 102 94 M12 120 Q60 132 110 116" stroke="#E5583F" strokeWidth="0.9" opacity="0.8" />
+      </g>
+
+      {/* little twinkling lights */}
+      {TREE_LIGHTS.map(([x, y, c], k) => (
+        <g key={k} className="twinkle" style={{ animationDelay: `${(k * 0.29) % 1.8}s` }}>
+          <circle cx={x} cy={y} r="4" fill={c} filter="url(#xt-blur)" />
+          <circle cx={x} cy={y} r="1.7" fill="#FFFFFF" />
+        </g>
+      ))}
+
+      {/* glass baubles */}
+      {BAUBLES.map(([x, y, name], k) => (
+        <g key={k}>
+          <rect x={x - 1.8} y={y - 6.6} width="3.6" height="2.6" rx="0.6" fill="#C9A227" stroke="#17191C" strokeWidth="0.8" />
+          <circle cx={x} cy={y} r="4.6" fill={`url(#xt-b-${name})`} stroke="#17191C" strokeWidth="1.1" />
+          <ellipse cx={x - 1.5} cy={y - 1.6} rx="1" ry="1.6" fill="#FFFFFF" opacity="0.85" transform={`rotate(30 ${x - 1.5} ${y - 1.6})`} />
+        </g>
+      ))}
+
+      {/* star with halo and rays */}
+      <circle className="star-halo" cx="60" cy="12" r="18" fill="url(#xt-halo)" />
+      <g className="twinkle" stroke="#FFF3C4" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M44 12h-4 M76 12h4 M48 0l-3 -3 M72 0l3 -3" />
+      </g>
+      <path d={starPath(60, 12, 12, 5.2)} fill="url(#xt-star)" stroke="#17191C" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d={starPath(60, 12, 5, 2.2)} fill="#FFFFFF" opacity="0.7" />
+
+      {/* presents */}
+      <g stroke="#17191C" strokeWidth="1.8" strokeLinejoin="round">
+        <rect x="18" y="126" width="26" height="20" rx="2" fill="#E5583F" />
+        <path d="M31 126v20M18 136h26" stroke="#FFF3C4" strokeWidth="3.4" />
+        <path d="M31 126 c-6 -8 -12 -4 -8 0 Z M31 126 c6 -8 12 -4 8 0 Z" fill="#FFF3C4" />
+        <rect x="76" y="130" width="24" height="16" rx="2" fill="#3B82C4" />
+        <path d="M88 130v16M76 138h24" stroke="#F2B632" strokeWidth="3.2" />
+        <path d="M88 130 c-5 -7 -10 -3 -7 0 Z M88 130 c5 -7 10 -3 7 0 Z" fill="#F2B632" />
+        <rect x="58" y="136" width="16" height="10" rx="1.6" fill="#2E8B57" />
+        <path d="M66 136v10" stroke="#E5583F" strokeWidth="2.6" />
       </g>
     </svg>
   );
@@ -169,13 +296,12 @@ export function VacationBanner() {
   return (
     <div className="px-3 sm:px-4 pt-3 pb-1 overflow-hidden">
       <div
-        className="hang-swing relative overflow-hidden max-w-6xl mx-auto rounded-2xl bg-sun text-ink px-4 sm:px-6 pt-10 pb-4 md:pt-11 md:pb-5 shadow-[0_6px_20px_rgba(23,25,28,0.12)]"
+        className="hang-swing relative overflow-hidden max-w-6xl mx-auto rounded-2xl bg-sun text-ink px-4 sm:px-6 pt-12 pb-4 md:pt-12 md:pb-5 shadow-[0_6px_20px_rgba(23,25,28,0.12)]"
         role="status"
       >
         <Snowfall />
         <FairyLights />
         <div className="relative flex items-center justify-center gap-3 md:gap-5">
-          <SleepingPretzel className="w-16 h-16 md:w-24 md:h-24 shrink-0 hidden sm:block" />
           <SleepingGermany className="w-16 h-20 md:w-24 md:h-28 shrink-0" />
           <div className="max-w-3xl">
             <p className="text-lg md:text-2xl font-bold leading-snug">
@@ -185,7 +311,7 @@ export function VacationBanner() {
               Merry Christmas and a Happy New Year. Frohe Weihnachten!
             </p>
           </div>
-          <ChristmasTree className="w-14 h-[70px] md:w-20 md:h-24 shrink-0 hidden md:block" />
+          <ChristmasTree className="w-20 h-[104px] md:w-28 md:h-36 shrink-0 hidden sm:block" />
         </div>
       </div>
     </div>
