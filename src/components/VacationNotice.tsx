@@ -1,3 +1,5 @@
+import type React from "react";
+
 // Seasonal notice shown while SourceGermany is on its winter break.
 // To remove it after the break, delete <VacationBanner /> from layout.tsx
 // and <VacationNotice /> from contact/page.tsx.
@@ -17,7 +19,7 @@ const GERMANY =
 
 export function SleepingGermany({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="-4 -24 140 158" className={className} role="img" aria-label="A sleeping Germany">
+    <svg viewBox="-4 -24 140 158" className={className} role="img" aria-label="A sleeping Germany wearing a Santa hat">
       <defs>
         <linearGradient id="de-flag" x1="0" y1="3" x2="0" y2="130" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#000000" />
@@ -29,6 +31,13 @@ export function SleepingGermany({ className = "" }: { className?: string }) {
         </linearGradient>
       </defs>
       <path d={GERMANY} fill="url(#de-flag)" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      {/* Santa hat on the north coast */}
+      <path
+        d="M72 8 C70 -8 60 -19 46 -18 C34 -17 22 -11 15 -5 C24 -7 30 -4 31 2 C29 6 26 9 24 12 Z"
+        fill="#E5583F" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"
+      />
+      <rect x="18" y="5" width="58" height="11" rx="5.5" fill="#FFFFFF" stroke="currentColor" strokeWidth="2" transform="rotate(-4 47 10)" />
+      <circle cx="15" cy="-6" r="6.5" fill="#FFFFFF" stroke="currentColor" strokeWidth="2" />
       {/* closed eyes */}
       <path d="M30 60 q7 6 14 0 M56 60 q7 6 14 0" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
       {/* small sleepy mouth */}
@@ -80,19 +89,103 @@ export function SleepingPretzel({ className = "" }: { className?: string }) {
   );
 }
 
+// One scallop of a string of fairy lights. Colours rotate via the bulb index.
+const BULB_COLOURS = ["#E5583F", "#1F4D3A", "#FFFFFF", "#E5583F", "#FFFFFF", "#1F4D3A"];
+
+function FairyLights() {
+  return (
+    <div className="absolute inset-x-0 top-0 flex justify-center overflow-hidden pointer-events-none" aria-hidden>
+      {Array.from({ length: 30 }, (_, i) => (
+        <svg key={i} viewBox="0 0 48 30" className="w-12 h-[30px] shrink-0">
+          <path d="M0 2 Q24 16 48 2" fill="none" stroke="#17191C" strokeWidth="1.5" />
+          <rect x="21" y="7" width="6" height="5" rx="1" fill="#17191C" />
+          <ellipse
+            className="twinkle"
+            style={{ animationDelay: `${(i % 4) * 0.45}s` }}
+            cx="24" cy="18" rx="5" ry="7"
+            fill={BULB_COLOURS[i % BULB_COLOURS.length]}
+            stroke="#17191C" strokeWidth="1.2"
+          />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+const Snowflake = ({ className = "", style }: { className?: string; style?: React.CSSProperties }) => (
+  <svg viewBox="0 0 20 20" className={className} style={style} aria-hidden>
+    <g stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round">
+      <path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9" />
+      <path d="M7.5 2.5 10 5l2.5-2.5M7.5 17.5 10 15l2.5 2.5" />
+    </g>
+  </svg>
+);
+
+// left %, size class, duration s, delay s
+const FLAKES: [number, string, number, number][] = [
+  [4, "w-3 h-3", 7, 0], [13, "w-4 h-4", 9, 2.5], [22, "w-2.5 h-2.5", 6.5, 4], [31, "w-3.5 h-3.5", 8, 1],
+  [42, "w-3 h-3", 10, 3.2], [53, "w-4 h-4", 7.5, 0.6], [62, "w-2.5 h-2.5", 9, 5], [71, "w-3.5 h-3.5", 6.8, 2],
+  [80, "w-3 h-3", 8.6, 3.8], [89, "w-4 h-4", 7.2, 1.4], [96, "w-2.5 h-2.5", 9.4, 4.4],
+];
+
+function Snowfall() {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      {FLAKES.map(([left, size, dur, delay], i) => (
+        <Snowflake
+          key={i}
+          className={`snowfall absolute -top-5 ${size}`}
+          style={{ left: `${left}%`, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+// A small Christmas tree. Colours are fixed festive tones plus brand green.
+function ChristmasTree({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 80 100" className={className} role="img" aria-label="A Christmas tree">
+      <g stroke="#17191C" strokeWidth="2.5" strokeLinejoin="round">
+        <rect x="33" y="80" width="14" height="14" rx="2" fill="#8A4B22" />
+        <path d="M40 34 L72 82 H8 Z" fill="#1F4D3A" />
+        <path d="M40 22 L64 60 H16 Z" fill="#2E6B50" />
+        <path d="M40 10 L58 40 H22 Z" fill="#1F4D3A" />
+        <path d="M40 1 l3.2 6.6 7.2 1-5.2 5 1.3 7.2L40 17.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1Z" fill="#FFFFFF" />
+      </g>
+      <g stroke="#17191C" strokeWidth="1.5">
+        <circle className="twinkle" cx="34" cy="34" r="3.5" fill="#E5583F" />
+        <circle className="twinkle" style={{ animationDelay: "0.6s" }} cx="48" cy="50" r="3.5" fill="#FFFFFF" />
+        <circle className="twinkle" style={{ animationDelay: "1.2s" }} cx="28" cy="58" r="3.5" fill="#E5583F" />
+        <circle className="twinkle" style={{ animationDelay: "0.3s" }} cx="54" cy="72" r="3.5" fill="#E5583F" />
+        <circle className="twinkle" style={{ animationDelay: "0.9s" }} cx="22" cy="74" r="3.5" fill="#FFFFFF" />
+        <circle className="twinkle" style={{ animationDelay: "1.5s" }} cx="40" cy="66" r="3.5" fill="#FFFFFF" />
+      </g>
+    </svg>
+  );
+}
+
 export function VacationBanner() {
   return (
     <div className="px-3 sm:px-4 pt-3 pb-1 overflow-hidden">
       <div
-        className="hang-swing max-w-6xl mx-auto rounded-2xl bg-sun text-ink px-4 sm:px-6 py-4 md:py-5 shadow-[0_6px_20px_rgba(23,25,28,0.12)]"
+        className="hang-swing relative overflow-hidden max-w-6xl mx-auto rounded-2xl bg-sun text-ink px-4 sm:px-6 pt-10 pb-4 md:pt-11 md:pb-5 shadow-[0_6px_20px_rgba(23,25,28,0.12)]"
         role="status"
       >
-        <div className="flex items-center justify-center gap-3 md:gap-5">
+        <Snowfall />
+        <FairyLights />
+        <div className="relative flex items-center justify-center gap-3 md:gap-5">
           <SleepingPretzel className="w-16 h-16 md:w-24 md:h-24 shrink-0 hidden sm:block" />
           <SleepingGermany className="w-16 h-20 md:w-24 md:h-28 shrink-0" />
-          <p className="text-lg md:text-2xl font-bold leading-snug max-w-3xl">
-            Winter break from 14 December 2026 until February 2027. New orders are paused, orders already in progress will be completed and shipped before the break.
-          </p>
+          <div className="max-w-3xl">
+            <p className="text-lg md:text-2xl font-bold leading-snug">
+              Winter break from 14 December 2026 until February 2027. New orders are paused, orders already in progress will be completed and shipped before the break.
+            </p>
+            <p className="mt-1 font-display text-base md:text-xl font-bold text-brand">
+              Merry Christmas and a Happy New Year. Frohe Weihnachten!
+            </p>
+          </div>
+          <ChristmasTree className="w-14 h-[70px] md:w-20 md:h-24 shrink-0 hidden md:block" />
         </div>
       </div>
     </div>
