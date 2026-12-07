@@ -45,9 +45,9 @@ export function SleepingGermany({ className = "" }: { className?: string }) {
 
 export function VacationBanner() {
   return (
-    <div className="bg-sun text-ink px-4 py-2.5 text-center text-sm font-medium" role="status">
-      <span className="inline-flex items-center gap-2.5">
-        <SleepingGermany className="w-9 h-10 shrink-0" />
+    <div className="bg-sun text-ink px-4 py-4 md:py-5 text-center text-base md:text-lg font-semibold leading-snug" role="status">
+      <span className="inline-flex items-center gap-3 md:gap-4 max-w-5xl text-left">
+        <SleepingGermany className="w-14 h-16 md:w-20 md:h-24 shrink-0" />
         <span>
           Winter break from 14 December 2026 until February 2027. New orders are paused, orders already in progress will be completed and shipped before the break.
         </span>
@@ -59,7 +59,7 @@ export function VacationBanner() {
 export function VacationNotice() {
   return (
     <div className="rounded-3xl bg-coral-soft border border-coral/20 p-7">
-      <SleepingGermany className="w-28 h-32 mb-3 text-ink" />
+      <SleepingGermany className="w-40 h-44 mb-3 text-ink" />
       <p className="font-display font-bold text-lg inline-flex items-center gap-2">
         <IconCalendar />
         Winter break
