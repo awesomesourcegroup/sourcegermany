@@ -43,15 +43,58 @@ export function SleepingGermany({ className = "" }: { className?: string }) {
   );
 }
 
+// A sleeping Bavarian pretzel (Brezel). Colours are bread tones, not brand tokens.
+export function SleepingPretzel({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="-4 -26 136 128" className={className} role="img" aria-label="A sleeping pretzel">
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {/* dark crust outline, then golden dough on top */}
+        <path
+          d="M24 70 C34 92 70 92 80 70 M24 70 C2 46 14 10 38 14 C58 18 58 44 52 50 C46 56 38 66 34 80 M80 70 C102 46 90 10 66 14 C46 18 46 44 52 50 C58 56 66 66 70 80"
+          stroke="currentColor" strokeWidth="17"
+        />
+        <path
+          d="M24 70 C34 92 70 92 80 70 M24 70 C2 46 14 10 38 14 C58 18 58 44 52 50 C46 56 38 66 34 80 M80 70 C102 46 90 10 66 14 C46 18 46 44 52 50 C58 56 66 66 70 80"
+          stroke="#B8682A" strokeWidth="12"
+        />
+      </g>
+      {/* coarse salt */}
+      <g fill="#FFFFFF">
+        <rect x="20" y="30" width="3.5" height="3.5" rx="1" />
+        <rect x="31" y="20" width="3.5" height="3.5" rx="1" />
+        <rect x="72" y="22" width="3.5" height="3.5" rx="1" />
+        <rect x="84" y="36" width="3.5" height="3.5" rx="1" />
+        <rect x="46" y="81" width="3.5" height="3.5" rx="1" />
+        <rect x="60" y="80" width="3.5" height="3.5" rx="1" />
+      </g>
+      {/* sleepy face on the left loop */}
+      <path d="M17 44 q4 4 8 0 M29 44 q4 4 8 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <ellipse cx="27" cy="53" rx="2.6" ry="2" fill="currentColor" />
+      {/* Zzz */}
+      <g fill="currentColor" fontFamily="var(--font-bricolage), sans-serif" fontWeight="800">
+        <text x="94" y="6" fontSize="20">Z</text>
+        <text x="108" y="-8" fontSize="15">z</text>
+        <text x="119" y="-19" fontSize="11">z</text>
+      </g>
+    </svg>
+  );
+}
+
 export function VacationBanner() {
   return (
-    <div className="bg-sun text-ink px-4 py-4 md:py-5 text-center text-base md:text-lg font-semibold leading-snug" role="status">
-      <span className="inline-flex items-center gap-3 md:gap-4 max-w-5xl text-left">
-        <SleepingGermany className="w-20 h-24 md:w-28 md:h-32 shrink-0" />
-        <span>
-          Winter break from 14 December 2026 until February 2027. New orders are paused, orders already in progress will be completed and shipped before the break.
-        </span>
-      </span>
+    <div className="px-3 sm:px-4 pt-3 pb-1 overflow-hidden">
+      <div
+        className="hang-swing max-w-6xl mx-auto rounded-2xl bg-sun text-ink px-4 sm:px-6 py-4 md:py-5 shadow-[0_6px_20px_rgba(23,25,28,0.12)]"
+        role="status"
+      >
+        <div className="flex items-center justify-center gap-3 md:gap-5">
+          <SleepingPretzel className="w-16 h-16 md:w-24 md:h-24 shrink-0 hidden sm:block" />
+          <SleepingGermany className="w-16 h-20 md:w-24 md:h-28 shrink-0" />
+          <p className="text-lg md:text-2xl font-bold leading-snug max-w-3xl">
+            Winter break from 14 December 2026 until February 2027. New orders are paused, orders already in progress will be completed and shipped before the break.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
