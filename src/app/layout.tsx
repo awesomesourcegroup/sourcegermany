@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { VacationBanner } from "@/components/VacationNotice";
 import { Analytics } from "@vercel/analytics/next";
 
 const bricolage = Bricolage_Grotesque({
@@ -38,6 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bricolage.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-paper text-ink">
+        <VacationBanner />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />

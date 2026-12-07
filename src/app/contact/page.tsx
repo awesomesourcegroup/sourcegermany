@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PageHeader } from "@/components/Blocks";
+import { VacationNotice } from "@/components/VacationNotice";
 
 const EMPTY = { name: "", email: "", destination: "", shipping: "not sure", message: "" };
 
@@ -43,6 +44,7 @@ export default function ContactPage() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Side info */}
           <aside className="md:col-span-4 space-y-4">
+            <VacationNotice />
             <div className="rounded-3xl bg-brand text-white p-7">
               <p className="font-display font-bold text-xl">Prefer email?</p>
               <a href="mailto:contact@sourcegermany.com" className="mt-2 block text-sun font-medium break-all hover:underline">
