@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 type Order = {
   title: string;
@@ -43,38 +43,77 @@ const orders: Order[] = [
 ];
 
 const INTERVAL_MS = 6000;
+const TURN_OUT_MS = 380;
+
+type Phase = "idle" | "out" | "in-start";
+
+// Card turns away on its vertical axis like a record sleeve, the next order turns in from the other side.
+const phaseStyle: Record<Phase, CSSProperties> = {
+  idle: {
+    transform: "rotateY(0deg) scale(1)",
+    transition: "transform 520ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 520ms",
+  },
+  out: {
+    transform: "rotateY(-90deg) scale(0.9)",
+    transition: `transform ${TURN_OUT_MS}ms cubic-bezier(0.55, 0, 0.9, 0.4)`,
+  },
+  "in-start": { transform: "rotateY(90deg) scale(0.9)", transition: "none" },
+};
 
 export default function RecentOrders() {
-  const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(0);
+  const [phase, setPhase] = useState<Phase>("idle");
   const [paused, setPaused] = useState(false);
+  const busy = useRef(false);
+
+  const goTo = useCallback((next: number) => {
+    if (busy.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(next);
+      return;
+    }
+    busy.current = true;
+    setPhase("out");
+    window.setTimeout(() => {
+      setShown(next);
+      setPhase("in-start");
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          setPhase("idle");
+          busy.current = false;
+        }),
+      );
+    }, TURN_OUT_MS);
+  }, []);
 
   useEffect(() => {
-    if (paused || orders.length < 2) return;
+    if (paused || phase !== "idle" || orders.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setTimeout(() => setActive((i) => (i + 1) % orders.length), INTERVAL_MS);
+    const id = window.setTimeout(() => goTo((shown + 1) % orders.length), INTERVAL_MS);
     return () => window.clearTimeout(id);
-  }, [active, paused]);
+  }, [shown, paused, phase, goTo]);
 
   return (
     <div
-      className="float-card relative w-full max-w-md mx-auto"
+      className="float-card relative w-full max-w-md mx-auto [perspective:1200px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="rounded-3xl bg-white shadow-[0_24px_60px_rgba(23,25,28,0.14)] overflow-hidden border border-ink/5">
+      <div
+        className="rounded-3xl bg-white shadow-[0_24px_60px_rgba(23,25,28,0.14)] overflow-hidden border border-ink/5 [transform-style:preserve-3d] [backface-visibility:hidden] will-change-transform"
+        style={phaseStyle[phase]}
+      >
         {/* All slides share one grid cell, so the card keeps the height of the tallest one */}
         <div className="grid" aria-live="polite">
           {orders.map((o, i) => {
-            const on = i === active;
+            const on = i === shown;
             return (
               <div
                 key={o.title}
                 aria-hidden={!on}
-                className={`[grid-area:1/1] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  on ? "opacity-100 translate-x-0 scale-100" : "opacity-0 translate-x-6 scale-[0.98] pointer-events-none"
-                }`}
+                className={`[grid-area:1/1] ${on ? "visible" : "invisible pointer-events-none"}`}
               >
                 <div className="relative aspect-[1024/351] bg-paper-deep overflow-hidden">
                   <Image
@@ -115,11 +154,11 @@ export default function RecentOrders() {
             <button
               key={o.title}
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => i !== shown && goTo(i)}
               aria-label={`Show recent order: ${o.title}`}
-              aria-current={i === active}
+              aria-current={i === shown}
               className={`h-2 rounded-full transition-all duration-500 ${
-                i === active ? "w-6 bg-coral" : "w-2 bg-ink/20 hover:bg-ink/40"
+                i === shown ? "w-6 bg-coral" : "w-2 bg-ink/20 hover:bg-ink/40"
               }`}
             />
           ))}
@@ -133,7 +172,7 @@ export default function RecentOrders() {
       </div>
       <div className="absolute -left-4 -top-4 sm:-left-8 -rotate-6 rounded-2xl bg-sun text-ink px-3 py-2 shadow-md">
         <p className="font-display font-bold text-sm">
-          Recent order {active + 1}/{orders.length}
+          Recent orders
         </p>
       </div>
     </div>
