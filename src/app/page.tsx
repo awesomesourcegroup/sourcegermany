@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
+import RecentOrders from "@/components/RecentOrders";
 import { CtaBand, Eyebrow, PrimaryButton, SecondaryButton, ShippingCards } from "@/components/Blocks";
 
 const IconChat = () => (
@@ -80,52 +81,6 @@ const pillars = [
   { title: "Fashion & beauty", img: "/images/pillar-fashion.jpg", alt: "German menswear suit", href: "/shops#fashion-lifestyle" },
 ];
 
-function RecentOrderCard() {
-  return (
-    <div className="float-card relative w-full max-w-md mx-auto">
-      <div className="rounded-3xl bg-white shadow-[0_24px_60px_rgba(23,25,28,0.14)] overflow-hidden border border-ink/5">
-        <div className="relative aspect-[1024/351] bg-paper-deep">
-          <Image
-            src="/images/deal-berlin-prints.jpg"
-            alt="Three Berlin lithographs: Brandenburger Tor, Gedächtniskirche and Reichstag"
-            fill
-            sizes="(max-width: 640px) 90vw, 448px"
-            className="object-cover"
-            priority
-          />
-        </div>
-        <div className="p-5 flex gap-4">
-          <div className="relative w-28 shrink-0 aspect-[4/3] rounded-xl overflow-hidden bg-paper-deep">
-            <Image
-              src="/images/deal-berlin-parcel.jpg"
-              alt="The order packed in a DHL Express box with its customs form"
-              fill
-              sizes="112px"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <p className="text-xs text-ink/50">From our recent orders</p>
-            <p className="mt-1 font-display font-bold text-lg leading-snug">Three Berlin lithographs</p>
-            <p className="mt-1 text-sm text-ink/65 leading-relaxed">
-              Brandenburger Tor, Gedächtniskirche and Reichstag. We bought them in Germany for a customer in the
-              USA, packed them and sent them with DHL Express.
-            </p>
-          </div>
-        </div>
-      </div>
-      {/* Stickers */}
-      <div className="absolute -right-4 -bottom-10 sm:-right-8 rotate-6 rounded-2xl bg-coral text-white px-4 py-3 shadow-lg">
-        <p className="text-[11px] font-semibold uppercase tracking-wide opacity-80">Recent orders</p>
-        <p className="font-display font-extrabold leading-tight">Shipped to the USA</p>
-      </div>
-      <div className="absolute -left-4 -top-4 sm:-left-8 -rotate-6 rounded-2xl bg-sun text-ink px-3 py-2 shadow-md">
-        <p className="font-display font-bold text-sm">Recent order</p>
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <div className="flex flex-col">
@@ -160,7 +115,7 @@ export default function Home() {
           </div>
 
           <div className="hero-in px-6 sm:px-10" style={{ animationDelay: "0.2s" }}>
-            <RecentOrderCard />
+            <RecentOrders />
           </div>
         </div>
       </section>
