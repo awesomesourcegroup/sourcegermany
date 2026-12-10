@@ -101,8 +101,38 @@ export default function RecentOrders() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      {/* Cards stacked behind the front card, so it reads as a pile of orders. The first one shows the next order. */}
+      {orders.length > 1 &&
+        [2, 1].map((depth) => {
+          const next = orders[(shown + depth) % orders.length];
+          return (
+            <div
+              key={depth}
+              aria-hidden
+              className="absolute inset-0 rounded-3xl bg-white border border-ink/10 shadow-[0_16px_40px_rgba(23,25,28,0.12)] overflow-hidden transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                transform: `translate(${depth * 26}px, ${depth * -6}px) rotate(${depth * 5}deg) scale(${1 - depth * 0.04})`,
+              }}
+            >
+              {depth === 1 && (
+                <div className="relative aspect-[1024/351] bg-paper-deep">
+                  <Image
+                    src={next.banner.src}
+                    alt=""
+                    fill
+                    sizes="448px"
+                    className="object-cover opacity-70"
+                    style={{ objectPosition: next.banner.position ?? "50% 50%" }}
+                  />
+                </div>
+              )}
+              <div className="absolute inset-0 bg-paper/40" />
+            </div>
+          );
+        })}
+
       <div
-        className="rounded-3xl bg-white shadow-[0_24px_60px_rgba(23,25,28,0.14)] overflow-hidden border border-ink/5 [transform-style:preserve-3d] [backface-visibility:hidden] will-change-transform"
+        className="relative z-10 rounded-3xl bg-white shadow-[0_24px_60px_rgba(23,25,28,0.14)] overflow-hidden border border-ink/5 [transform-style:preserve-3d] [backface-visibility:hidden] will-change-transform"
         style={phaseStyle[phase]}
       >
         {/* All slides share one grid cell, so the card keeps the height of the tallest one */}
@@ -166,11 +196,11 @@ export default function RecentOrders() {
       </div>
 
       {/* Stickers */}
-      <div className="absolute -right-4 -bottom-10 sm:-right-8 rotate-6 rounded-2xl bg-coral text-white px-4 py-3 shadow-lg">
+      <div className="absolute z-20 -right-4 -bottom-10 sm:-right-8 rotate-6 rounded-2xl bg-coral text-white px-4 py-3 shadow-lg">
         <p className="text-[11px] font-semibold uppercase tracking-wide opacity-80">Recent orders</p>
         <p className="font-display font-extrabold leading-tight">Shipped to the USA</p>
       </div>
-      <div className="absolute -left-4 -top-4 sm:-left-8 -rotate-6 rounded-2xl bg-sun text-ink px-3 py-2 shadow-md">
+      <div className="absolute z-20 -left-4 -top-4 sm:-left-8 -rotate-6 rounded-2xl bg-sun text-ink px-3 py-2 shadow-md">
         <p className="font-display font-bold text-sm">
           Recent orders
         </p>
