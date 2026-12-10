@@ -62,6 +62,10 @@ const faqs = [
     q: "How do I pay?",
     a: "By international bank transfer or card. All prices are in euros and fixed in your quote.",
   },
+  {
+    q: "Do I have to pay import duties or taxes?",
+    a: "Possibly. Import duty and tax are set and collected by your country, not by us, so they are not included in our quote. If any are due, you pay them when the parcel arrives. The courier or post usually contacts you by email or SMS with a payment link before delivery. Only pay through the official links from DHL or your postal service.",
+  },
 ];
 
 export default function HowItWorks() {

@@ -27,6 +27,11 @@ const fees = [
     range: "€4.50",
     desc: "A new, sturdy box with padding. Combining several items into one parcel is free.",
   },
+  {
+    name: "Import duties & taxes",
+    range: "set by your country",
+    desc: "Not part of our quote. Your country's customs may charge import duty or tax when the parcel arrives, and you pay it directly, usually to the courier or post before delivery.",
+  },
 ];
 
 export default function PricingPage() {
