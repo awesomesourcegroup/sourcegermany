@@ -134,7 +134,6 @@ export const shippingOptions = [
     speed: "Usually 2 to 6 business days",
     points: [
       "Door-to-door express with live tracking",
-      "Duties can be prepaid (DDP) for most countries, so nothing is due at your door",
       "Best for valuable, urgent or fragile items",
     ],
   },
@@ -144,7 +143,6 @@ export const shippingOptions = [
     speed: "Usually 1 to 4 weeks, depending on country",
     points: [
       "Tracked standard parcel at a much lower price",
-      "Import duties, if any, are paid by you on arrival",
       "Best for bigger, heavier or less urgent orders",
     ],
   },

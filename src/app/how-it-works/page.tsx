@@ -62,10 +62,6 @@ const faqs = [
     q: "How do I pay?",
     a: "By international bank transfer or card. All prices are in euros and fixed in your quote.",
   },
-  {
-    q: "Who pays import duties?",
-    a: "With DHL Express we can prepay duties for most countries, so nothing is due at your door. With DHL Paket International you pay any duties to your local customs or post office when it arrives.",
-  },
 ];
 
 export default function HowItWorks() {

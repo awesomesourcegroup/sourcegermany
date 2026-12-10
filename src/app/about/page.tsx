@@ -22,7 +22,6 @@ const story = [
 
 const trustBadges = [
   { label: "Registered business in Germany", detail: "Legally registered in the Federal Republic of Germany" },
-  { label: "VAT registered", detail: "Umsatzsteuer-ID available on request" },
   { label: "DHL shipping", detail: "DHL Express and DHL Paket International, tracked" },
   { label: "We buy in person", detail: "We buy, collect and check items ourselves, no dropshipping" },
 ];

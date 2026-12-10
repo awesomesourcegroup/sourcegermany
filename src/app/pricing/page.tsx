@@ -27,11 +27,6 @@ const fees = [
     range: "€4.50",
     desc: "A new, sturdy box with padding. Combining several items into one parcel is free.",
   },
-  {
-    name: "Import duties & taxes",
-    range: "your country's rules",
-    desc: "Set by your country, not by us. Prepaid with DHL Express (DDP) for most countries, or paid by you on arrival with DHL Paket.",
-  },
 ];
 
 export default function PricingPage() {
