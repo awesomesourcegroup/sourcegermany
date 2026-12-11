@@ -9,7 +9,7 @@ export const metadata = {
 const fees = [
   {
     name: "Service fee",
-    range: "from €25",
+    range: "from €37",
     desc: "For talking to the seller, buying, receiving, inspecting and managing your order. It scales with the item value and is always shown in your quote.",
   },
   {
