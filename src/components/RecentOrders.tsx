@@ -175,8 +175,22 @@ export default function RecentOrders() {
             <div
               key={o.title}
               aria-hidden={!front}
+              role={front && n > 1 ? "button" : undefined}
+              tabIndex={front && n > 1 ? 0 : -1}
+              aria-label={front && n > 1 ? `${o.title}. Show the next recent order` : undefined}
+              onClick={front && n > 1 ? () => goTo((shown + 1) % n) : undefined}
+              onKeyDown={
+                front && n > 1
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        goTo((shown + 1) % n);
+                      }
+                    }
+                  : undefined
+              }
               className={`relative [grid-area:1/1] rounded-3xl bg-white overflow-hidden border border-ink/5 shadow-[0_24px_60px_rgba(23,25,28,0.14)] motion-reduce:!transition-none ${
-                front ? "" : "pointer-events-none"
+                front ? "cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-coral" : "pointer-events-none"
               }`}
               style={{
                 backfaceVisibility: "hidden",
