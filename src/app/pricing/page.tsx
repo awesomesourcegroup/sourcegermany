@@ -24,7 +24,7 @@ const fees = [
   },
   {
     name: "Packaging",
-    range: "€4.50",
+    range: "€10.33",
     desc: "A new, sturdy box with padding. Combining several items into one parcel is free.",
   },
   {
