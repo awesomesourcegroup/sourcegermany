@@ -10,8 +10,23 @@ type Order = {
   parcel: { src: string; alt: string; position?: string };
 };
 
-// Newest first. Shipping labels and customs papers in the parcel photos are blurred.
+// Newest first. Shipping labels and customs papers in the parcel photos are blurred, so no customer details show.
 const orders: Order[] = [
+  {
+    title: "Adidas Originals Trefoil puffer jacket",
+    description:
+      "A white quilted puffer with the embossed Trefoil pattern. We bought it from a private seller in Germany, checked it, packed it and sent it to a customer in the USA with DHL Express.",
+    banner: {
+      src: "/images/deal-adidas-jacket.jpg",
+      alt: "White Adidas Originals puffer jacket with embossed Trefoil logos",
+      position: "50% 50%",
+    },
+    parcel: {
+      src: "/images/deal-adidas-parcel.jpg",
+      alt: "The jacket packed in a DHL Express box with its customs papers",
+      position: "50% 40%",
+    },
+  },
   {
     title: "Regulus EZ-5 edge binding machine",
     description:
@@ -43,21 +58,25 @@ const orders: Order[] = [
 ];
 
 const INTERVAL_MS = 6000;
-const FLY_MS = 480;
+const FLY_MS = 800;
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+// Every card turns on its left edge, like the pages of a book.
+const HINGE = "left center";
 
 // Position of a card in the pile: 0 is the front card, higher numbers sit further back.
 function pileStyle(depth: number): CSSProperties {
   return {
-    transform: `translate(${depth * 26}px, ${depth * -6}px) rotate(${depth * 5}deg) scale(${1 - depth * 0.04})`,
+    transform: `perspective(1800px) rotateY(0deg) translate(${depth * 14}px, ${depth * -5}px) rotate(${depth * 2.5}deg) scale(${1 - depth * 0.03})`,
+    transformOrigin: HINGE,
     zIndex: 20 - depth,
     transition: `transform 600ms ${EASE}`,
   };
 }
 
-// The front card slides out to the side with a tilt, then tucks in at the back of the pile.
-const flyOutStyle: CSSProperties = {
-  transform: "translate(72%, -4%) rotate(13deg) scale(0.97)",
+// The front card turns over to the left like a page. Its back is hidden, so it disappears halfway.
+const turnStyle: CSSProperties = {
+  transform: "perspective(1800px) rotateY(-180deg) translate(0px, 0px) rotate(0deg) scale(1)",
+  transformOrigin: HINGE,
   zIndex: 30,
   transition: `transform ${FLY_MS}ms cubic-bezier(0.45, 0, 0.55, 1)`,
 };
@@ -101,6 +120,7 @@ export default function RecentOrders() {
   const n = orders.length;
   const [shown, setShown] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
+  const [settling, setSettling] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const busy = useRef(false);
 
@@ -114,9 +134,12 @@ export default function RecentOrders() {
       busy.current = true;
       setLeaving(shown);
       setShown(next);
+      const turned = shown;
       window.setTimeout(() => {
+        setSettling(turned);
         setLeaving(null);
         busy.current = false;
+        window.setTimeout(() => setSettling(null), 60);
       }, FLY_MS);
     },
     [shown],
@@ -155,7 +178,14 @@ export default function RecentOrders() {
               className={`relative [grid-area:1/1] rounded-3xl bg-white overflow-hidden border border-ink/5 shadow-[0_24px_60px_rgba(23,25,28,0.14)] motion-reduce:!transition-none ${
                 front ? "" : "pointer-events-none"
               }`}
-              style={leaving === i ? flyOutStyle : pileStyle(depth)}
+              style={{
+                backfaceVisibility: "hidden",
+                ...(leaving === i
+                  ? turnStyle
+                  : settling === i
+                    ? { ...pileStyle(depth), transition: "none" }
+                    : pileStyle(depth)),
+              }}
             >
               <OrderCard order={o} front={front} priority={i === 0} />
               {!front && <div className="absolute inset-0 bg-paper/35" />}
