@@ -10,7 +10,7 @@ const fees = [
   {
     name: "Service fee",
     range: "from €37",
-    desc: "For talking to the seller, buying, receiving, inspecting and managing your order. It scales with the item value and is always shown in your quote.",
+    desc: "Covers all the work from link to doorstep: we talk to the seller in German, check the listing for red flags, pay safely, receive your item, inspect it and send you photos, pack your order carefully so it survives the trip and handle the shipping and customs paperwork. You avoid scams, language barriers and sellers who won't ship abroad, and you get one person who looks after your order the whole way. It scales with the item value and is always shown in your quote.",
   },
   {
     name: "Pickup (second-hand only)",
