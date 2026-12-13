@@ -305,7 +305,10 @@ export function VacationBanner() {
           <SleepingGermany className="w-16 h-20 md:w-24 md:h-28 shrink-0" />
           <div className="max-w-3xl">
             <p className="text-lg md:text-2xl font-bold leading-snug">
-              Winter break from 14 December 2026 until February 2027. New orders are paused, orders already in progress will be completed and shipped before the break.
+              Found something in Germany? Send us your link now, we are collecting enquiries all winter.
+            </p>
+            <p className="mt-1 text-sm md:text-lg leading-snug">
+              We check your Kleinanzeigen listing every day and tell you if it is gone. Quotes and buying start again in February 2027.
             </p>
             <p className="mt-1 font-display text-base md:text-xl font-bold text-brand">
               Merry Christmas and a Happy New Year. Frohe Weihnachten!
@@ -324,14 +327,15 @@ export function VacationNotice() {
       <SleepingGermany className="w-56 h-60 mb-3 text-ink" />
       <p className="font-display font-bold text-lg inline-flex items-center gap-2">
         <IconCalendar />
-        Winter break
+        Send your link now
       </p>
       <ul className="mt-3 space-y-2 text-sm text-ink/75 leading-relaxed">
-        <li>From 14 December 2026 until February 2027, we are not taking on new orders.</li>
-        <li>Orders that are already in progress will be completed and shipped before the break.</li>
-        <li>You are welcome to send us your links in the meantime. We will reply when we are back in February.</li>
+        <li>We are on a winter break until February 2027, but your enquiry is welcome any day. We note every link.</li>
+        <li>We check your Kleinanzeigen listing every day and email you if it is gone.</li>
+        <li>If it is still available in February, we contact the seller and send you a full quote. We buy it once you approve.</li>
+        <li>We can&apos;t reserve items during the break, so feel free to send more than one link.</li>
       </ul>
-      <p className="mt-3 text-sm text-ink/75">Thank you for your understanding.</p>
+      <p className="mt-3 text-sm text-ink/75">Sending a link is free and you are not committed to anything.</p>
     </div>
   );
 }
