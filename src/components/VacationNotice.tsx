@@ -305,10 +305,10 @@ export function VacationBanner() {
           <SleepingGermany className="w-16 h-20 md:w-24 md:h-28 shrink-0" />
           <div className="max-w-3xl">
             <p className="text-lg md:text-2xl font-bold leading-snug">
-              Found something in Germany? Send us your link now, we are collecting enquiries all winter.
+              We are on winter break until February 2027, but your links are still very welcome!
             </p>
             <p className="mt-1 text-sm md:text-lg leading-snug">
-              We check your Kleinanzeigen listing every day and tell you if it is gone. Quotes and buying start again in February 2027.
+              Found something you like? Send it now. We check if your Kleinanzeigen item is available and let you know if it sells before February. Once we are back, we send you a quote, and after you confirm it we buy the item and ship it to you.
             </p>
             <p className="mt-1 font-display text-base md:text-xl font-bold text-brand">
               Merry Christmas and a Happy New Year. Frohe Weihnachten!
@@ -327,13 +327,14 @@ export function VacationNotice() {
       <SleepingGermany className="w-56 h-60 mb-3 text-ink" />
       <p className="font-display font-bold text-lg inline-flex items-center gap-2">
         <IconCalendar />
-        Send your link now
+        Winter break, links welcome
       </p>
       <ul className="mt-3 space-y-2 text-sm text-ink/75 leading-relaxed">
-        <li>We are on a winter break until February 2027, but your enquiry is welcome any day. We note every link.</li>
-        <li>We check your Kleinanzeigen listing every day and email you if it is gone.</li>
-        <li>If it is still available in February, we contact the seller and send you a full quote. We buy it once you approve.</li>
-        <li>We can&apos;t reserve items during the break, so feel free to send more than one link.</li>
+        <li>We are on winter break until February 2027. Please keep sending us your links, we note every one.</li>
+        <li>Now: we check if your Kleinanzeigen item is available, keep an eye on it and email you if it is gone.</li>
+        <li>In February: if it is still available, we contact the seller and send you a full quote.</li>
+        <li>After you confirm the quote, we buy the item and ship it to you.</li>
+        <li>We can&apos;t quote, buy or reserve items during the break, so feel free to send more than one link.</li>
       </ul>
       <p className="mt-3 text-sm text-ink/75">Sending a link is free and you are not committed to anything.</p>
     </div>
