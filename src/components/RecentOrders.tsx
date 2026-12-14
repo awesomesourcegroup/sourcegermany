@@ -15,7 +15,7 @@ const orders: Order[] = [
   {
     title: "Adidas Originals Trefoil puffer jacket",
     description:
-      "A white quilted puffer with the embossed Trefoil pattern. We bought it from a private seller in Germany, checked it, packed it and sent it to a customer in the USA with DHL Express.",
+      "A white quilted puffer with the embossed Trefoil pattern. I bought it from a private seller in Germany, packed it and sent it to a customer in the USA with DHL Express.",
     banner: {
       src: "/images/deal-adidas-jacket.jpg",
       alt: "White Adidas Originals puffer jacket with embossed Trefoil logos",
@@ -45,7 +45,7 @@ const orders: Order[] = [
   {
     title: "Three Berlin lithographs",
     description:
-      "Brandenburger Tor, Gedächtniskirche and Reichstag. We bought them in Germany for a customer in the USA, packed them and sent them with DHL Express.",
+      "Brandenburger Tor, Gedächtniskirche and Reichstag. I bought them in Germany for a customer in the USA, packed them and sent them with DHL Express.",
     banner: {
       src: "/images/deal-berlin-prints.jpg",
       alt: "Three Berlin lithographs: Brandenburger Tor, Gedächtniskirche and Reichstag",
@@ -107,7 +107,7 @@ function OrderCard({ order, front, priority }: { order: Order; front: boolean; p
           />
         </div>
         <div>
-          <p className="text-xs text-ink/50">From our recent orders</p>
+          <p className="text-xs text-ink/50">From my recent orders</p>
           <p className="mt-1 font-display font-bold text-lg leading-snug">{order.title}</p>
           <p className="mt-1 text-sm text-ink/65 leading-relaxed">{order.description}</p>
         </div>

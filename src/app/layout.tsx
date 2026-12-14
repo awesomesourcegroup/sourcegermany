@@ -19,9 +19,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.sourcegermany.com"),
   title: "SourceGermany | Buy second-hand from eBay.de and Kleinanzeigen, shipped worldwide",
   description:
-    "Found something on eBay.de or Kleinanzeigen? We deal with the German seller, pick it up, check it and ship it to any country with DHL Express or DHL Paket. New items from any German shop too.",
+    "Found something on eBay.de or Kleinanzeigen? I deal with the German seller, receive the item, send you photos and ship it to you abroad, tracked with DHL. New items from any German shop too.",
   keywords: [
     "buy from Kleinanzeigen abroad",
     "eBay.de international shipping",

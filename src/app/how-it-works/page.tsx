@@ -9,38 +9,38 @@ export const metadata = {
 const steps = [
   {
     n: "1",
-    title: "Send us the link",
+    title: "Send me the link",
     detail: [
-      "Paste a listing from eBay.de, Kleinanzeigen or any German online shop into our contact form. Several links at once is fine.",
-      "Tell us where it should go and anything you want us to ask or check, like size, condition or included accessories.",
-      "Can't find it? Describe what you want and we'll search German marketplaces for you.",
+      "Paste a listing from eBay.de, Kleinanzeigen or any German online shop into the contact form. Several links at once is fine.",
+      "Tell me where it should go and anything you want me to ask or check, like size, condition or included accessories.",
+      "Can't find it? Describe what you want and I'll search German marketplaces for you.",
     ],
   },
   {
     n: "2",
-    title: "We contact the seller and quote",
+    title: "I contact the seller and quote",
     detail: [
-      "We message the seller in German, confirm the item is still there and ask your questions.",
-      "If the price is negotiable, we try to get it down.",
-      "You get one clear quote: item price, our fee, any pickup costs, and the price for both shipping options.",
+      "I message the seller in German, confirm the item is still there and ask your questions.",
+      "If the price is negotiable, I try to get it down.",
+      "You get one clear quote: item price, my fee, any pickup costs, and the price for each shipping option available in your country.",
     ],
   },
   {
     n: "3",
-    title: "We buy, collect and check",
+    title: "I buy and photograph",
     detail: [
-      "Once you approve and pay, we buy the item as a German buyer.",
-      "For pickup-only listings we collect in person or arrange shipping to us within Germany.",
-      "We inspect the item and send you photos and a short video. Nothing ships until you're happy.",
+      "Once you approve and pay, I buy the item as a German buyer.",
+      "For pickup-only listings I ask the seller to send the item to me within Germany, or collect it myself when it is close enough.",
+      "I send you photos and a short video of the item as it arrived. Nothing ships until you say so.",
     ],
   },
   {
     n: "4",
-    title: "We pack and ship to you",
+    title: "I pack and ship to you",
     detail: [
-      "We repack it properly with padding and a sturdy box, and handle the export paperwork.",
-      "It ships with DHL Express or DHL Paket International, your choice, with a tracking number.",
-      "Buying several things? We hold them and send everything in one parcel to save on shipping.",
+      "I repack it properly with padding and a sturdy box, and handle the export paperwork.",
+      "It ships with DHL Express or DHL Paket International, with a tracking number. Purchases to the USA and Puerto Rico ship with DHL Express.",
+      "Buying several things? I hold them and send everything in one parcel to save on shipping.",
     ],
   },
 ];
@@ -51,20 +51,20 @@ const faqs = [
     a: "Anywhere DHL delivers. If you're unsure about your country, just ask in the contact form.",
   },
   {
-    q: "What if the item is sold before we buy it?",
-    a: "We tell you straight away. We can look for a similar listing, or you simply don't pay anything.",
+    q: "What if the item is sold before I buy it?",
+    a: "I tell you straight away. I can look for a similar listing, or you simply don't pay anything.",
   },
   {
     q: "Can I return an item?",
-    a: "For new items from German shops, yes. We handle the return with the shop for a small handling fee. Private second-hand sales usually have no returns, which is why we inspect everything before it ships.",
+    a: "For new items from German shops, yes. I handle the return with the shop for a small handling fee. Private second-hand sales usually have no returns, so ask your questions before buying. You see my photos of the item before it ships.",
   },
   {
     q: "How do I pay?",
-    a: "By international bank transfer or card. All prices are in euros and fixed in your quote.",
+    a: "Through PayPal. After you approve the quote you get a PayPal payment request. All prices are in euros, and the PayPal transaction fee is listed in your quote.",
   },
   {
     q: "Do I have to pay import duties or taxes?",
-    a: "Possibly. Import duty and tax are set and collected by your country, not by us, so they are not included in our quote. If any are due, you pay them when the parcel arrives. The courier or post usually contacts you by email or SMS with a payment link before delivery. Only pay through the official links from DHL or your postal service.",
+    a: "Possibly. Import duty and tax are set and collected by your country, not by me, so they are not included in my quote. If any are due, you pay them when the parcel arrives. The courier or post usually contacts you by email or SMS with a payment link before delivery. Only pay through the official links from DHL or your postal service.",
   },
 ];
 
@@ -134,7 +134,7 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <CtaBand title="Ready when you are." text="Send us a link and we'll come back with availability and a full quote." />
+      <CtaBand title="Ready when you are." text="Send me a link and I'll come back with availability and a full quote." />
     </div>
   );
 }

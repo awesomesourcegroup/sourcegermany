@@ -84,7 +84,7 @@ export function SecondaryButton({ href, children }: { href: string; children: Re
 export function CtaBand({
   title,
   text,
-  primary = { href: "/contact", label: "Send us the link" },
+  primary = { href: "/contact", label: "Send me the link" },
   secondary,
 }: {
   title: ReactNode;
@@ -143,7 +143,8 @@ export const shippingOptions = [
     tag: "Cheapest",
     speed: "Usually 1 to 4 weeks, depending on country",
     points: [
-      "Tracked standard parcel at a much lower price",
+      "Tracked standard parcel at a lower price",
+      "Not available for purchases going to the USA or Puerto Rico, I use DHL Express there",
       "Any import duty or tax is charged by your country on arrival and paid by you",
       "Best for bigger, heavier or less urgent orders",
     ],

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/Blocks";
 import { VacationNotice } from "@/components/VacationNotice";
+import { LINK_KEY } from "@/components/QuickLink";
 
 const EMPTY = { name: "", email: "", destination: "", shipping: "not sure", message: "" };
 
@@ -12,6 +13,17 @@ const inputCls =
 export default function ContactPage() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  // Link typed into the field on the homepage
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const link = sessionStorage.getItem(LINK_KEY);
+      if (!link) return;
+      sessionStorage.removeItem(LINK_KEY);
+      setForm((f) => (f.message ? f : { ...f, message: `${link}\n` }));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -36,35 +48,35 @@ export default function ContactPage() {
     <div>
       <PageHeader
         eyebrow="Get a quote"
-        title={<>Send us <span className="text-brand">the link.</span></>}
-        intro="Paste a listing from eBay.de, Kleinanzeigen or any German shop. We reply personally, usually within 12 hours, with availability and a full quote."
+        title={<>Send me <span className="text-brand">the link.</span></>}
+        intro="Paste a listing from eBay.de, Kleinanzeigen or any German shop. I reply personally, usually within 12 hours, with availability and a full quote."
       />
 
       <section className="px-4 sm:px-6 pb-24">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Side info */}
-          <aside className="md:col-span-4 space-y-4">
+          <aside className="order-2 md:order-1 md:col-span-4 space-y-4">
             <VacationNotice />
             <div className="rounded-3xl bg-brand text-white p-7">
               <p className="font-display font-bold text-xl">Prefer email?</p>
               <a href="mailto:contact@sourcegermany.com" className="mt-2 block text-sun font-medium break-all hover:underline">
                 contact@sourcegermany.com
               </a>
-              <p className="mt-3 text-sm text-white/70">We answer Monday to Saturday.</p>
+              <p className="mt-3 text-sm text-white/70">I answer Monday to Saturday.</p>
             </div>
             <div className="rounded-3xl bg-white border border-ink/5 p-7">
               <p className="font-display font-bold text-lg">Tips for a fast quote</p>
               <ul className="mt-3 space-y-2 text-sm text-ink/70 leading-relaxed">
                 <li>Paste the full link to each listing</li>
-                <li>Tell us your country and postcode</li>
-                <li>Mention anything we should ask the seller</li>
-                <li>Say if you want Express or Paket, or let us suggest</li>
+                <li>Tell me your country and postcode</li>
+                <li>Mention anything I should ask the seller</li>
+                <li>Say if you want Express or Paket, or let me suggest</li>
               </ul>
             </div>
           </aside>
 
           {/* Form */}
-          <div className="md:col-span-8 rounded-3xl bg-white border border-ink/5 p-7 md:p-10">
+          <div className="order-1 md:order-2 md:col-span-8 rounded-3xl bg-white border border-ink/5 p-7 md:p-10">
             {status === "success" ? (
               <div className="text-center py-10">
                 <span className="mx-auto w-14 h-14 rounded-full bg-brand-soft text-brand grid place-items-center">
@@ -73,7 +85,7 @@ export default function ContactPage() {
                   </svg>
                 </span>
                 <p className="mt-5 font-display font-bold text-2xl">Got it, thanks!</p>
-                <p className="mt-2 text-ink/65">We&apos;ll get back to you within 12 hours.</p>
+                <p className="mt-2 text-ink/65">I&apos;ll get back to you within 12 hours.</p>
                 <button
                   onClick={() => { setStatus("idle"); setForm(EMPTY); }}
                   className="mt-6 text-sm font-semibold text-brand hover:text-coral"
@@ -121,14 +133,14 @@ export default function ContactPage() {
                     value={form.message}
                     onChange={handleChange}
                     rows={6}
-                    placeholder="Paste the eBay.de, Kleinanzeigen or shop link here. Add anything we should ask the seller or check."
+                    placeholder="Paste the eBay.de, Kleinanzeigen or shop link here. Add anything I should ask the seller or check."
                     required
                     className={`${inputCls} resize-none`}
                   />
                 </div>
                 {status === "error" && (
                   <p className="text-sm text-coral">
-                    Something went wrong. Please email us directly at contact@sourcegermany.com
+                    Something went wrong. Please email me directly at contact@sourcegermany.com
                   </p>
                 )}
                 <button

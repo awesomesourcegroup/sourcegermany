@@ -33,8 +33,8 @@ export default function Footer() {
           <div className="lg:col-span-2 max-w-sm">
             <Logo />
             <p className="mt-4 text-white/60 leading-relaxed">
-              Your buyer in Germany. We get you the things German sellers won&apos;t send abroad, from a
-              used camera on Kleinanzeigen to a new tool from a specialist shop, and ship them to any country.
+              Your buyer in Germany. I get you the things German sellers won&apos;t send abroad, from a
+              used camera on Kleinanzeigen to a new tool from a specialist shop, and ship them to you.
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a href="https://www.instagram.com/awesomesorcegroup?igsh=eDNjOHp4MzV5ZWVp&utm_source=qr" aria-label="Instagram" target="_blank" rel="noopener noreferrer" className={linkCls}>
@@ -56,6 +56,7 @@ export default function Footer() {
               <li><Link href="/how-it-works" className={linkCls}>How it works</Link></li>
               <li><Link href="/pricing" className={linkCls}>Shipping & fees</Link></li>
               <li><Link href="/shops" className={linkCls}>German shops</Link></li>
+              <li><Link href="/guides/buy-from-kleinanzeigen-abroad" className={linkCls}>Guide: Kleinanzeigen from abroad</Link></li>
             </ul>
           </div>
 
@@ -63,7 +64,7 @@ export default function Footer() {
             <p className="font-semibold mb-4 text-white">Company</p>
             <ul className="space-y-2.5">
               <li><Link href="/why-germany" className={linkCls}>Why Germany</Link></li>
-              <li><Link href="/about" className={linkCls}>About us</Link></li>
+              <li><Link href="/about" className={linkCls}>About</Link></li>
               <li><Link href="/contact" className={linkCls}>Contact</Link></li>
             </ul>
           </div>

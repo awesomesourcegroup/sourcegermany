@@ -1,10 +1,11 @@
+import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import { CtaBand, Eyebrow, PageHeader, PrimaryButton } from "@/components/Blocks";
 
 export const metadata = {
   title: "Buy second-hand from eBay.de and Kleinanzeigen | SourceGermany",
   description:
-    "We buy used items for you from eBay.de and Kleinanzeigen: talk to the seller in German, collect, inspect with photos and ship to any country.",
+    "I buy used items for you from eBay.de and Kleinanzeigen: talk to the seller in German, receive the item, send you photos and ship it abroad.",
 };
 
 const marketplaces = [
@@ -13,7 +14,7 @@ const marketplaces = [
     what: "Germany's biggest classifieds site. Private sellers, great prices, but often pickup only and German only.",
     we: [
       "Message the seller in German and negotiate if the price is “VB” (negotiable)",
-      "Collect in person or arrange domestic shipping to us",
+      "Arrange shipping to me within Germany, also for many pickup-only listings",
       "Use the platform's secure payment with buyer protection where the seller offers it",
     ],
   },
@@ -21,42 +22,41 @@ const marketplaces = [
     name: "eBay.de",
     what: "Auctions and fixed-price listings from private and business sellers. Many only ship within Germany.",
     we: [
-      "Buy or bid from our German account",
+      "Buy or bid from my German account",
       "Pay through eBay so the purchase is covered by eBay's buyer protection",
-      "Receive the parcel at our German address",
+      "Receive the parcel at my German address",
     ],
   },
 ];
 
 const checks = [
-  "Matches the listing photos and description",
-  "Powers on and works (where we can test it)",
+  "The item as it arrived, from all sides",
   "Visible damage, wear and missing parts",
   "Serial numbers and accessories you asked about",
-  "Signs of a fake on branded items",
+  "Whether it switches on, where that is simple to try",
   "Packed again properly before it ships",
 ];
 
 const faqs = [
   {
     q: "What if the item is not as described?",
-    a: "That's exactly why it comes to us first. If we find a problem we tell you before it ships. Where we paid through eBay or a protected payment method we raise a claim with the seller. Private sales without protection usually have no returns, so we always ask the seller detailed questions before buying.",
+    a: "I buy for you but I am not the seller, so I can't refund or replace an item that turns out different from the listing. The condition is the seller's responsibility. What I do: you see my photos before it ships, and where I paid through eBay or another protected payment method I can open a claim with the seller for you. Private sales usually have no returns, so send me your questions before buying and I put them to the seller.",
   },
   {
     q: "The listing says “Nur Abholung” (pickup only). Can you still get it?",
-    a: "Usually yes. We either collect it ourselves or ask the seller to send it to us within Germany. If pickup involves travel, we include that in your quote upfront.",
+    a: "Often yes. I ask the seller to send it to me within Germany, and many agree when the cost is covered. If it is close enough, I can collect it. Some sellers refuse to ship, and then I tell you before you pay anything.",
   },
   {
     q: "Can you bid on eBay auctions for me?",
-    a: "Yes. Tell us your maximum price and we bid up to it. You only pay if we win.",
+    a: "Yes. Tell me your maximum price and I bid up to it. You only pay if I win.",
   },
   {
     q: "Can I combine several items into one parcel?",
-    a: "Yes, and it often saves a lot on shipping. We hold items until everything has arrived, then pack them together.",
+    a: "Yes, and it often saves a lot on shipping. I hold items until everything has arrived, then pack them together.",
   },
   {
     q: "Is there anything you can't buy?",
-    a: "We don't buy items that are illegal to export from Germany or import into your country, such as weapons, certain batteries shipped loose, or restricted medicines. If in doubt, ask us first.",
+    a: "I don't buy items that are illegal to export from Germany or import into your country, such as weapons, certain batteries shipped loose, or restricted medicines. If in doubt, ask me first.",
   },
 ];
 
@@ -64,11 +64,11 @@ export default function SecondHandPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Our main service"
+        eyebrow="My main service"
         title={<>Second-hand from Germany, <span className="text-brand">without the hassle.</span></>}
-        intro="Germany has a huge used market full of well-kept cameras, car parts, tools, Hi-Fi and more. Most of it never leaves the country because sellers won't deal with foreign buyers. We are your German buyer on the ground."
+        intro="Germany has a huge used market full of well-kept cameras, car parts, tools, Hi-Fi and more. Most of it never leaves the country because sellers won't deal with foreign buyers. I am your German buyer on the ground."
       >
-        <PrimaryButton href="/contact">Send us a listing <span aria-hidden>→</span></PrimaryButton>
+        <PrimaryButton href="/contact">Send me a listing <span aria-hidden>→</span></PrimaryButton>
       </PageHeader>
 
       {/* Marketplaces */}
@@ -79,7 +79,7 @@ export default function SecondHandPage() {
               <div className="h-full rounded-3xl bg-white border border-ink/5 p-7 md:p-9">
                 <h2 className="text-3xl font-extrabold tracking-tight">{m.name}</h2>
                 <p className="mt-3 text-ink/65 leading-relaxed">{m.what}</p>
-                <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-coral">What we do</p>
+                <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-coral">What I do</p>
                 <ul className="mt-3 space-y-3">
                   {m.we.map((w) => (
                     <li key={w} className="flex gap-3 text-ink/80 leading-relaxed">
@@ -93,7 +93,11 @@ export default function SecondHandPage() {
           ))}
         </div>
         <p className="max-w-5xl mx-auto mt-4 text-xs text-ink/45">
-          We also buy from other German second-hand sites and private sellers. Just send the link.
+          I also buy from other German second-hand sites and private sellers. Just send the link.
+        </p>
+        <p className="max-w-5xl mx-auto mt-4 text-sm font-semibold text-brand flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/guides/buy-from-kleinanzeigen-abroad" className="hover:text-coral">Guide: buying from Kleinanzeigen abroad →</Link>
+          <Link href="/guides/nur-abholung" className="hover:text-coral">What does “Nur Abholung” mean? →</Link>
         </p>
       </section>
 
@@ -101,13 +105,13 @@ export default function SecondHandPage() {
       <section className="px-3 sm:px-4">
         <div className="max-w-6xl mx-auto rounded-[2rem] bg-brand text-white px-6 sm:px-12 py-16 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12">
           <ScrollReveal>
-            <Eyebrow tone="light">Checked before it ships</Eyebrow>
+            <Eyebrow tone="light">Photos before it ships</Eyebrow>
             <h2 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05]">
-              You see the real item, not just the listing.
+              See the item before it leaves Germany.
             </h2>
             <p className="mt-5 text-white/75 text-lg leading-relaxed">
-              Every second-hand item arrives with us first. We send you photos and a short video, and nothing
-              ships until you say so.
+              Every second-hand item arrives with me first. I send you photos and a short video of what
+              arrived, and nothing ships until you say so.
             </p>
           </ScrollReveal>
           <ScrollReveal delay={120}>
@@ -121,6 +125,10 @@ export default function SecondHandPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-sm text-white/60 leading-relaxed">
+              The photos show you what arrived. They are not a guarantee of condition, function or
+              authenticity: the item is sold by the seller as described in their listing.
+            </p>
           </ScrollReveal>
         </div>
       </section>
@@ -150,7 +158,7 @@ export default function SecondHandPage() {
 
       <CtaBand
         title="Seen something you want?"
-        text="Send the link, tell us what matters to you about the item, and we'll take it from there."
+        text="Send the link, tell me what matters to you about the item, and I'll take it from there."
         secondary={{ href: "/pricing", label: "Fees & shipping" }}
       />
     </div>

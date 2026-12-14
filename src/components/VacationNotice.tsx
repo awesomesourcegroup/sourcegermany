@@ -1,4 +1,5 @@
 import type React from "react";
+import Link from "next/link";
 
 // Seasonal notice shown while SourceGermany is on its winter break.
 // To remove it after the break, delete <VacationBanner /> from layout.tsx
@@ -302,15 +303,18 @@ export function VacationBanner() {
         <Snowfall />
         <FairyLights />
         <div className="relative flex items-center justify-center gap-3 md:gap-5">
-          <SleepingGermany className="w-16 h-20 md:w-24 md:h-28 shrink-0" />
+          <SleepingGermany className="w-12 h-14 sm:w-16 sm:h-20 md:w-24 md:h-28 shrink-0" />
           <div className="max-w-3xl">
-            <p className="text-lg md:text-2xl font-bold leading-snug">
-              We are on winter break until February 2027, but your links are still very welcome!
+            <p className="text-base sm:text-lg md:text-2xl font-bold leading-snug">
+              I&apos;m on winter break until February 2027, but your links are still very welcome!
             </p>
-            <p className="mt-1 text-sm md:text-lg leading-snug">
-              Found something you like? Send it now. We check if your Kleinanzeigen item is available and let you know if it sells before February. Once we are back, we send you a quote, and after you confirm it we buy the item and ship it to you.
+            <Link href="/contact#winter-break" className="sm:hidden mt-1 inline-block text-sm font-semibold underline underline-offset-2">
+              What happens with my link?
+            </Link>
+            <p className="hidden sm:block mt-1 text-sm md:text-lg leading-snug">
+              Found something you like? Send it now. I check if your Kleinanzeigen item is available and let you know if it sells before February. Once I am back, I send you a quote, and after you confirm it I buy the item and ship it to you.
             </p>
-            <p className="mt-1 font-display text-base md:text-xl font-bold text-brand">
+            <p className="hidden sm:block mt-1 font-display text-base md:text-xl font-bold text-brand">
               Merry Christmas and a Happy New Year. Frohe Weihnachten!
             </p>
           </div>
@@ -323,18 +327,18 @@ export function VacationBanner() {
 
 export function VacationNotice() {
   return (
-    <div className="rounded-3xl bg-coral-soft border border-coral/20 p-7">
-      <SleepingGermany className="w-56 h-60 mb-3 text-ink" />
+    <div id="winter-break" className="scroll-mt-24 rounded-3xl bg-coral-soft border border-coral/20 p-7">
+      <SleepingGermany className="w-28 h-32 md:w-56 md:h-60 mb-3 text-ink" />
       <p className="font-display font-bold text-lg inline-flex items-center gap-2">
         <IconCalendar />
         Winter break, links welcome
       </p>
       <ul className="mt-3 space-y-2 text-sm text-ink/75 leading-relaxed">
-        <li>We are on winter break until February 2027. Please keep sending us your links, we note every one.</li>
-        <li>Now: we check if your Kleinanzeigen item is available, keep an eye on it and email you if it is gone.</li>
-        <li>In February: if it is still available, we contact the seller and send you a full quote.</li>
-        <li>After you confirm the quote, we buy the item and ship it to you.</li>
-        <li>We can&apos;t quote, buy or reserve items during the break, so feel free to send more than one link.</li>
+        <li>I&apos;m on winter break until February 2027. Please keep sending me your links, I note every one.</li>
+        <li>Now: I check if your Kleinanzeigen item is available, keep an eye on it and email you if it is gone.</li>
+        <li>In February: if it is still available, I contact the seller and send you a full quote.</li>
+        <li>After you confirm the quote, I buy the item and ship it to you.</li>
+        <li>I can&apos;t quote, buy or reserve items during the break, so feel free to send more than one link.</li>
       </ul>
       <p className="mt-3 text-sm text-ink/75">Sending a link is free and you are not committed to anything.</p>
     </div>

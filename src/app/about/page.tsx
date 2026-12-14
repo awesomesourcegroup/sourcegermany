@@ -2,44 +2,45 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { CtaBand, Eyebrow, PageHeader } from "@/components/Blocks";
 
 export const metadata = {
-  title: "About us | SourceGermany",
-  description: "Who we are and why we help people abroad buy from German sellers and shops.",
+  title: "About | SourceGermany",
+  description: "Who is behind SourceGermany and why I help people abroad buy from German sellers and shops.",
 };
 
 const values = [
   { title: "Honest quotes", desc: "Every cost is shown before you pay. No vague surcharges added later." },
-  { title: "Real checks", desc: "We look at every second-hand item with our own eyes and show you what we see." },
-  { title: "Personal service", desc: "You talk to the people who actually buy and pack your item, not a call centre." },
-  { title: "Your budget first", desc: "We negotiate with sellers, combine parcels and suggest the cheaper shipping option when it makes sense." },
+  { title: "Photos before shipping", desc: "You get photos and a short video of every second-hand item as it arrived. Nothing ships until you say so." },
+  { title: "Personal service", desc: "You talk to the person who actually buys and packs your item, not a call centre." },
+  { title: "Your budget first", desc: "I negotiate with sellers, combine parcels and suggest the cheaper shipping option when there is one." },
 ];
 
 const story = [
-  "SourceGermany was started by two people who saw the problem from both sides: a buyer abroad who kept finding great deals in Germany they couldn't get, and a resident of Germany who knew how the system works from the inside.",
-  "The frustration was always the same. The best prices are on eBay.de and Kleinanzeigen, but sellers want local pickup, reply only in German and won't ship abroad. Resellers who do ship often add 30 to 50 percent on top.",
-  "So we became the German buyer for people abroad. We are physically in Germany, we speak the language, we can pick things up, and we know how to get a parcel out of the country safely.",
-  "Today most of our requests are for second-hand items: cameras, car parts, Hi-Fi, tools, collectibles. We still buy new from German shops too, for anything you can't get where you live.",
+  "Hi, I'm Alex. SourceGermany is my own small side business, and I handle every order personally, from writing to the seller to packing and shipping.",
+  "The problem is always the same. The best prices are on eBay.de and Kleinanzeigen, but sellers want local pickup, reply only in German and won't ship abroad.",
+  "So I became the German buyer for people abroad. I live in Germany, write to sellers in German, have a German address and know how to pack a parcel and get it out of the country safely.",
+  "Most requests are for second-hand items: Hi-Fi, bikes, car parts, watches, collectibles. I also buy new from German shops, for anything you can't get where you live.",
 ];
 
 const trustBadges = [
-  { label: "Registered business in Germany", detail: "Legally registered in the Federal Republic of Germany" },
-  { label: "DHL shipping", detail: "DHL Express and DHL Paket International, tracked" },
-  { label: "We buy in person", detail: "We buy, collect and check items ourselves, no dropshipping" },
+  { label: "One contact person", detail: "You deal with Alex directly, from the first email to the tracking number" },
+  { label: "DHL shipping", detail: "Every parcel is sent tracked with DHL" },
+  { label: "No dropshipping", detail: "Every item comes to me first, and you see photos before it ships" },
+  { label: "Payment through PayPal", detail: "You get a PayPal payment request after you approve the quote" },
 ];
 
 export default function AboutPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="About us"
+        eyebrow="About"
         title={<>Your buyer <span className="text-brand">in Germany.</span></>}
-        intro="A small, Germany-based team that helps people anywhere buy from German sellers, whether that's a used lens on Kleinanzeigen or something new from a specialist shop."
+        intro="One person in Germany who helps people abroad buy from German sellers, whether that's a used lens on Kleinanzeigen or something new from a specialist shop."
       />
 
       <section className="px-4 sm:px-6 pb-24">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
           <ScrollReveal className="md:col-span-4">
-            <Eyebrow>Our story</Eyebrow>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight">How it started.</h2>
+            <Eyebrow>Who is behind it</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight">Why I do this.</h2>
           </ScrollReveal>
           <div className="md:col-span-8 space-y-5 text-lg">
             {story.map((p, i) => (
@@ -54,7 +55,7 @@ export default function AboutPage() {
       <section className="px-4 sm:px-6 pb-24">
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <Eyebrow>Why you can trust us</Eyebrow>
+            <Eyebrow>What you can rely on</Eyebrow>
           </ScrollReveal>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
             {trustBadges.map((b, i) => (
@@ -80,8 +81,8 @@ export default function AboutPage() {
       <section className="px-3 sm:px-4">
         <div className="max-w-6xl mx-auto rounded-[2rem] bg-ink text-white px-6 sm:px-12 py-16 md:py-20">
           <ScrollReveal className="mb-10">
-            <Eyebrow tone="light">What we stand for</Eyebrow>
-            <h2 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">Our values.</h2>
+            <Eyebrow tone="light">How I work</Eyebrow>
+            <h2 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">My values.</h2>
           </ScrollReveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {values.map((v, i) => (
@@ -97,7 +98,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Want to work with us?" text="Send us a link or just a question. We reply personally." primary={{ href: "/contact", label: "Get in touch" }} />
+      <CtaBand title="Found something in Germany?" text="Send me the link or just a question. I reply personally." primary={{ href: "/contact", label: "Get in touch" }} />
     </div>
   );
 }

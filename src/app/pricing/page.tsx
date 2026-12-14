@@ -3,24 +3,24 @@ import { CtaBand, Eyebrow, PageHeader, ShippingCards } from "@/components/Blocks
 
 export const metadata = {
   title: "Shipping & fees | SourceGermany",
-  description: "Every fee explained, plus our two DHL shipping options: DHL Express and DHL Paket International.",
+  description: "Every fee explained, plus the DHL shipping options.",
 };
 
 const fees = [
   {
     name: "Service fee",
     range: "from €37",
-    desc: "Covers all the work from link to doorstep: we talk to the seller in German, check the listing for red flags, pay safely, receive your item, inspect it and send you photos, pack your order carefully so it survives the trip and handle the shipping and customs paperwork. You avoid scams, language barriers and sellers who won't ship abroad, and you get one person who looks after your order the whole way. It scales with the item value and is always shown in your quote.",
+    desc: "Covers all the work from link to doorstep: I talk to the seller in German, check the listing for red flags, pay safely, receive your item and send you photos of it, pack your order carefully so it survives the trip and handle the shipping and customs paperwork. I help you avoid scams, language barriers and sellers who won't ship abroad, and you get one person who looks after your order the whole way. It scales with the item value and is always shown in your quote.",
   },
   {
     name: "Pickup (second-hand only)",
     range: "if needed",
-    desc: "When a seller only offers collection, we either pick it up or arrange domestic shipping to us. Any cost for this is listed upfront.",
+    desc: "When a seller only offers collection, I ask them to send it to me within Germany, or collect it myself when it is close enough. Any cost for this is listed upfront.",
   },
   {
     name: "Shipping",
     range: "by weight & country",
-    desc: "DHL Express or DHL Paket International. Your quote shows both prices so you can choose.",
+    desc: "DHL Express or DHL Paket International. If both are available for your country, your quote shows both prices. Purchases to the USA and Puerto Rico ship with DHL Express.",
   },
   {
     name: "Packaging",
@@ -28,9 +28,14 @@ const fees = [
     desc: "A new, sturdy box with padding. Combining several items into one parcel is free.",
   },
   {
+    name: "PayPal transaction fee",
+    range: "set by PayPal",
+    desc: "You pay through a PayPal payment request. PayPal's fee for the payment is a separate line in your quote.",
+  },
+  {
     name: "Import duties & taxes",
     range: "set by your country",
-    desc: "Not part of our quote. Your country's customs may charge import duty or tax when the parcel arrives, and you pay it directly, usually to the courier or post before delivery.",
+    desc: "Not part of my quote. Your country's customs may charge import duty or tax when the parcel arrives, and you pay it directly, usually to the courier or post before delivery.",
   },
 ];
 
@@ -76,7 +81,7 @@ export default function PricingPage() {
 
       <CtaBand
         title="Want an exact price?"
-        text="Send us the link and your country. We'll reply with the full cost for both shipping options."
+        text="Send me the link and your country. I'll reply with the full cost, line by line."
         primary={{ href: "/contact", label: "Get my quote" }}
       />
     </div>

@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
 import RecentOrders from "@/components/RecentOrders";
-import { CtaBand, Eyebrow, PrimaryButton, SecondaryButton, ShippingCards } from "@/components/Blocks";
+import { CtaBand, Eyebrow, ShippingCards } from "@/components/Blocks";
+import QuickLink from "@/components/QuickLink";
 
 const IconChat = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
@@ -33,22 +34,22 @@ const problems = [
   {
     icon: <IconChat />,
     problem: "The seller only speaks German",
-    fix: "We message and call sellers in German, ask the questions you care about and negotiate the price for you.",
+    fix: "I message and call sellers in German, ask the questions you care about and negotiate the price for you.",
   },
   {
     icon: <IconCar />,
     problem: "“Nur Abholung”, pickup only",
-    fix: "Lots of the best deals are collection only. We pick the item up in person or arrange a German domestic shipment to us.",
+    fix: "Lots of the best deals are collection only. I ask the seller to send the item to me within Germany, or collect it myself when it is close enough.",
   },
   {
     icon: <IconCard />,
     problem: "No shipping abroad, no foreign payment",
-    fix: "We buy as a local German buyer with a German address and German payment, so every listing is open to you.",
+    fix: "I buy as a local German buyer with a German address and German payment, so every listing is open to you.",
   },
   {
     icon: <IconEye />,
     problem: "Is it really as described?",
-    fix: "Everything comes to us first. We check it, send you photos and a short video, and only ship once you are happy.",
+    fix: "Everything comes to me first. I send you photos and a short video of what arrived, and only ship once you say so.",
   },
 ];
 
@@ -68,10 +69,10 @@ const popular = [
 ];
 
 const steps = [
-  { n: "1", title: "Send us the listing", desc: "Paste a link from eBay.de, Kleinanzeigen or any German shop. Several links are fine too." },
-  { n: "2", title: "We talk to the seller", desc: "We confirm it's available, ask your questions and send you a full quote before anything is bought." },
-  { n: "3", title: "We buy, collect & check", desc: "Item arrives with us in Germany. You get photos and a video of the real thing." },
-  { n: "4", title: "You choose the shipping", desc: "Fast DHL Express or cheaper DHL Paket International, to any country DHL delivers to." },
+  { n: "1", title: "Send me the listing", desc: "Paste a link from eBay.de, Kleinanzeigen or any German shop. Several links are fine too." },
+  { n: "2", title: "I talk to the seller", desc: "I confirm it's available, ask your questions and send you a full quote before anything is bought." },
+  { n: "3", title: "I buy & photograph", desc: "The item arrives with me in Germany. You get photos and a short video of what arrived." },
+  { n: "4", title: "You choose the shipping", desc: "Fast DHL Express, or cheaper DHL Paket International where it is available. For the USA I use DHL Express." },
 ];
 
 const pillars = [
@@ -96,21 +97,21 @@ export default function Home() {
               style={{ animationDelay: "0.08s" }}
             >
               Found it on <span className="scribble">eBay.de</span> or <span className="scribble">Kleinanzeigen</span>?
-              <span className="block text-brand mt-2">We&apos;ll get it to you.</span>
+              <span className="block text-brand mt-2">I&apos;ll get it to you.</span>
             </h1>
             <p
               className="hero-in mt-7 text-lg md:text-xl text-ink/65 leading-relaxed max-w-xl"
               style={{ animationDelay: "0.16s" }}
             >
-              German sellers often don&apos;t ship abroad, only reply in German or want local pickup. We
-              handle the seller, collect the item, check it and send it to your door, in any country.
+              German sellers often don&apos;t ship abroad, only reply in German or want local pickup. I
+              handle the seller, receive the item, send you photos and ship it to your door.
             </p>
-            <div className="hero-in mt-9 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
-              <PrimaryButton href="/contact">Send us a listing <span aria-hidden>→</span></PrimaryButton>
-              <SecondaryButton href="/second-hand">How second-hand buying works</SecondaryButton>
+            <div className="hero-in mt-9" style={{ animationDelay: "0.24s" }}>
+              <QuickLink />
             </div>
-            <p className="hero-in mt-6 text-sm text-ink/50" style={{ animationDelay: "0.32s" }}>
-              New items from any German online shop too.
+            <p className="hero-in mt-4 text-sm text-ink/60" style={{ animationDelay: "0.32s" }}>
+              Sending a link is free. New items from any German online shop work too.{" "}
+              <Link href="/second-hand" className="font-semibold text-brand hover:text-coral">How it works →</Link>
             </p>
           </div>
 
@@ -121,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* MARQUEE */}
-      <section className="bg-ink text-white py-5 overflow-hidden" aria-label="What we buy">
+      <section className="bg-ink text-white py-5 overflow-hidden" aria-label="What I buy">
         <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-display font-bold text-lg">
           {[...popular, ...popular].map((p, i) => (
             <span key={i} className="flex items-center gap-10">
@@ -136,7 +137,7 @@ export default function Home() {
       <section className="px-4 sm:px-6 py-24">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal className="max-w-2xl">
-            <Eyebrow>Why people ask us</Eyebrow>
+            <Eyebrow>Why people ask me</Eyebrow>
             <h2 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05]">
               The best deals in Germany are on second-hand marketplaces. Getting them abroad is the hard part.
             </h2>
@@ -165,9 +166,9 @@ export default function Home() {
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             ["Any country", "DHL delivers to"],
-            ["2 options", "DHL Express or DHL Paket"],
+            ["Tracked", "every parcel, with DHL"],
             ["Photos first", "before anything ships"],
-            ["In German", "we deal with every seller"],
+            ["In German", "I deal with every seller"],
           ].map(([big, small], i) => (
             <ScrollReveal key={big} delay={i * 60}>
               <div className="rounded-3xl bg-brand-soft p-6 h-full">
@@ -177,6 +178,29 @@ export default function Home() {
             </ScrollReveal>
           ))}
         </div>
+      </section>
+
+      {/* WHO BUYS FOR YOU */}
+      <section className="px-4 sm:px-6 pt-24">
+        <ScrollReveal className="max-w-6xl mx-auto">
+          <div className="rounded-3xl bg-white border border-ink/5 p-7 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+            <div className="md:col-span-5">
+              <Eyebrow tone="coral">Who buys for you</Eyebrow>
+              <h2 className="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.05]">
+                Hi, I&apos;m Alex. I handle every order myself.
+              </h2>
+            </div>
+            <div className="md:col-span-7 text-lg text-ink/70 leading-relaxed">
+              <p>
+                SourceGermany is my own small side business. I write to the seller, buy the item, take the photos,
+                pack the parcel and ship it. You deal with me directly the whole way.
+              </p>
+              <Link href="/about" className="mt-4 inline-block text-sm font-semibold text-brand hover:text-coral transition-colors">
+                More about SourceGermany →
+              </Link>
+            </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* HOW IT WORKS */}
@@ -215,7 +239,7 @@ export default function Home() {
             <Eyebrow tone="light">Shipping</Eyebrow>
             <h2 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">Fast or cheap. You pick.</h2>
             <p className="mt-4 text-white/65 text-lg leading-relaxed">
-              Every order ships tracked with DHL. Choose the speed that fits the item and your budget.
+              Every order ships tracked with DHL. Where both options are available, choose the one that fits the item and your budget.
             </p>
           </ScrollReveal>
           <ShippingCards dark />
@@ -230,11 +254,11 @@ export default function Home() {
               <Eyebrow>Buying new?</Eyebrow>
               <h2 className="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">Any German shop works too.</h2>
               <p className="mt-4 text-ink/65 text-lg leading-relaxed">
-                Specialist stores and Made-in-Germany brands that don&apos;t ship to you. Send the link, we do the rest.
+                Specialist stores and Made-in-Germany brands that don&apos;t ship to you. Send the link, I do the rest.
               </p>
             </div>
             <Link href="/shops" className="text-sm font-semibold text-brand hover:text-coral transition-colors">
-              Browse our shop list →
+              Browse my shop list →
             </Link>
           </ScrollReveal>
 
@@ -263,7 +287,7 @@ export default function Home() {
 
       <CtaBand
         title={<>Got a link? <span className="text-sun">Send it over.</span></>}
-        text="Paste the eBay.de or Kleinanzeigen listing and tell us where it's going. We'll reply with a full quote, usually within 12 hours."
+        text="Paste the eBay.de or Kleinanzeigen listing and tell me where it's going. I'll reply with a full quote, usually within 12 hours."
         secondary={{ href: "/pricing", label: "See fees & shipping" }}
       />
     </div>

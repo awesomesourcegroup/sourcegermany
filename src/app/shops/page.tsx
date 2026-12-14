@@ -4,7 +4,7 @@ import { CtaBand, PageHeader } from "@/components/Blocks";
 
 export const metadata = {
   title: "German shops & marketplaces | SourceGermany",
-  description: "Second-hand marketplaces and specialist German shops we buy from for you, by category.",
+  description: "Second-hand marketplaces and specialist German shops I buy from for you, by category.",
 };
 
 const IconWrench = () => (
@@ -105,13 +105,13 @@ const shops: {
     icon: <IconRecycle />,
     note: (
       <p className="text-sm text-ink/70 bg-coral-soft rounded-2xl px-5 py-4 mb-6">
-        <strong className="text-coral">Our most requested service.</strong> Send us any listing and we deal with the seller in
-        German, collect the item, check it and ship it to you.
+        <strong className="text-coral">My most requested service.</strong> Send me any listing and I deal with the seller in
+        German, receive the item, send you photos and ship it to you.
       </p>
     ),
     stores: [
-      { name: "Kleinanzeigen", url: "https://www.kleinanzeigen.de", desc: "Germany's largest classifieds site. Private sellers, often pickup only. We collect for you.", tag: "Classifieds" },
-      { name: "eBay.de",       url: "https://www.ebay.de",          desc: "Auctions and fixed-price listings. We buy or bid from our German account with eBay buyer protection.", tag: "Auctions" },
+      { name: "Kleinanzeigen", url: "https://www.kleinanzeigen.de", desc: "Germany's largest classifieds site. Private sellers, often pickup only. I deal with the seller for you.", tag: "Classifieds" },
+      { name: "eBay.de",       url: "https://www.ebay.de",          desc: "Auctions and fixed-price listings. I buy or bid from my German account with eBay buyer protection.", tag: "Auctions" },
     ],
   },
   {
@@ -211,9 +211,9 @@ export default function ShopsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Where we buy"
+        eyebrow="Where I buy"
         title={<>Marketplaces <span className="text-brand">and shops.</span></>}
-        intro="Second-hand from eBay.de and Kleinanzeigen is what most people ask us for. We also buy new from any German online shop. Here are some favourites to get you started."
+        intro="Second-hand from eBay.de and Kleinanzeigen is what most people ask me for. I also buy new from any German online shop. Here are some favourites to get you started."
       >
         <div className="flex flex-wrap gap-2">
           {shops.map((c) => (
@@ -250,7 +250,7 @@ export default function ShopsPage() {
 
       <CtaBand
         title="Found something you want?"
-        text="Copy the link, new or used, and send it to us. We'll reply with a full quote."
+        text="Copy the link, new or used, and send it to me. I'll reply with a full quote."
       />
     </div>
   );

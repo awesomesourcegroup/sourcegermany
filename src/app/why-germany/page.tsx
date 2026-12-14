@@ -80,7 +80,7 @@ export default function WhyGermany() {
 
       <CtaBand
         title="Find your German deal."
-        text="Browse eBay.de or Kleinanzeigen, send us the link, and we'll handle the rest."
+        text="Browse eBay.de or Kleinanzeigen, send me the link, and I'll handle the rest."
         secondary={{ href: "/second-hand", label: "How second-hand works" }}
       />
     </div>
